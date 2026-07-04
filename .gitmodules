@@ -90,7 +90,7 @@
 	url = git@github.com:emberdart/nostalgia.git
 	branch = master
 [submodule "mine/haskell/4letters"]
-	path = mine/haskell/4letters
+	path = mine/haskell/fourletters
 	url = git@github.com:emberdart/4letters.git
 	branch = master
 [submodule "mine/haskell/compositions"]
