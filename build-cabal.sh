@@ -7,12 +7,14 @@ trap pwd ERR
 NIXPKGS="https://github.com/NixOS/nixpkgs/archive/master.zip"
 
 checkCabal() {
-    HERE="$1"
+    local HERE="$1"
 
     if [[ "tumblr-editor" == "$HERE"
         || "websites" == "$HERE"
+        || "consolefrp" == "$HERE"
         || "archery" == "$HERE"
         || "common" == "$HERE"
+        || "9.14" == "$HERE" # fix later
     ]] # TODO come back to common
     then
         echo Ignoring running cabal-outdated.
@@ -25,7 +27,7 @@ checkCabal() {
 }
 
 testCabal() {
-    HERE="$1"
+    local HERE="$1"
     if [[ "websites" == "$HERE"
         || "common" == "$HERE"
         || "jolharg-web-database" == "$HERE"
@@ -60,14 +62,10 @@ testCabal() {
 }
 
 buildCabal_shell() {
-    HERE="$1"
-    FILES_REQUIRED="$2"
-    SHELL_NIX="$3"
-    CABAL="$4"
-    COMPILER="$5"
-    HC_PKG="$6"
-    HSC2HS="$7"
-    EXTRA_CABAL_FLAGS="$8"
+    local HERE="$1"
+    local FILES_REQUIRED="$2"
+    local SHELL_NIX="$3"
+    local BUILD_CMD="$4"
 
     if [[
         "ui" == "$HERE" ||
@@ -96,10 +94,10 @@ buildCabal_shell() {
     echo "Building the shell..."
     nix-build -I nixpkgs=$NIXPKGS --extra-experimental-features flakes "$SHELL_NIX" -o result-"$SHELL_NIX"-shell
     echo "Built the shell. Building the package..."
-    nix-shell -I nixpkgs=$NIXPKGS --extra-experimental-features flakes "$SHELL_NIX" --run "$CABAL new-build --with-compiler=$COMPILER --with-hc-pkg=$HC_PKG --with-hsc2hs=$HSC2HS $EXTRA_CABAL_FLAGS -j" 2>&1 | sed "s/^/GHC in $SHELL_NIX: /"
+    nix-shell -I nixpkgs=$NIXPKGS --extra-experimental-features flakes "$SHELL_NIX" --run "$BUILD_CMD" 2>&1 | sed "s/^/GHC in $SHELL_NIX: /"
     # nix-shell -I nixpkgs=$NIXPKGS -p "haskell.packages.ghc914.cabal-clean" --run "cabal-clean" 2>&1 | sed 's/^/cabal-clean: /' || exit 1
-    # nix-shell -I nixpkgs=$NIXPKGS -j auto shell-jsbackend.nix --run "cabal clean && cabal new-build -j" 2>&1 | sed 's/^/GHC 9.12 JS Backend: /'
-    # nix-shell -I nixpkgs=$NIXPKGS -j auto -p "pkgsCross.ghcjs.pkgsBuildHost.haskell.compiler.ghc914 cabal-install" --run "cabal clean && cabal new-build -j" 2>&1 | sed 's/^/GHC 9.12 JS Backend: /'
+    # nix-shell -I nixpkgs=$NIXPKGS -j auto shell-jsbackend.nix --run "cabal clean && cabal $BUILD_CMD -j" 2>&1 | sed 's/^/GHC 9.12 JS Backend: /'
+    # nix-shell -I nixpkgs=$NIXPKGS -j auto -p "pkgsCross.ghcjs.pkgsBuildHost.haskell.compiler.ghc914 cabal-install" --run "cabal clean && cabal $BUILD_CMD -j" 2>&1 | sed 's/^/GHC 9.12 JS Backend: /'
     # TODO flag
     # echo "Unfreezing the dependencies..."
     # rm *.freeze || true
@@ -110,16 +108,31 @@ buildCabal_shell() {
 
 # TODO project file for freeze
 buildCabal() {
+    local HERE=$1
     echo "Building cabal ghc."
-    buildCabal_shell "$1" true shell.nix cabal ghc ghc-pkg hsc2hs "" 2>&1 | sed "s/^/$PREFIX_SED: GHC: /g"
+    buildCabal_shell "$1" true shell.nix "cabal new-build -j" 2>&1 | sed "s/^/$PREFIX_SED: GHC: /g"
     # echo "Building cabal musl."
-    # buildCabal_shell "$1" false shell-musl.nix cabal ghc ghc-pkg hsc2hs "--builddir=dist-musl -fmusl" 2>&1 | sed "s/^/$PREFIX_SED: Musl: /g"
-    # echo "Building microhs."
-    # buildCabal_shell "$1" false shell-mhs.nix mcabal mhs mhs mhs "--builddir=dist-mhs -fmhs" 2>&1 | sed "s/^/$PREFIX_SED: MicroHS: /g"
+    # buildCabal_shell "$1" false shell-musl.nix "cabal new-build --builddir=dist-musl -fmusl" 2>&1 | sed "s/^/$PREFIX_SED: Musl: /g"
+
+    if [[
+        "ui" == "$HERE" ||
+        "api" == "$HERE" ||
+        "misostuff" == "$HERE" ||
+        "js-backend" == "$HERE" ||
+        "tumblr-api" == "$HERE" ||
+        "cards-ui" == "$HERE"
+    ]]
+    then
+        echo Ignoring building this.
+        return 0
+    fi
+
+    echo "Building microhs."
+    buildCabal_shell "$1" false shell-mhs.nix "mcabal -r build" 2>&1 | sed "s/^/$PREFIX_SED: MicroHS: /g"
     # echo "Building cabal jsbackend."
-    # buildCabal_shell "$1" false shell-jsbackend.nix cabal javascript-unknown-ghcjs-ghc javascript-unknown-ghcjs-ghc-pkg javascript-unknown-ghcjs-hsc2hs ""  2>&1 | sed "s/^/$PREFIX_SED: GHCJS: /g"
+    # buildCabal_shell "$1" false shell-jsbackend.nix "cabal new-build --with-compiler=javascript-unknown-ghcjs-ghc --with-ghc-pkg=javascript-unknown-ghcjs-ghc-pkg --with-hsc2hs=javascript-unknown-ghcjs-hsc2hs -j"  2>&1 | sed "s/^/$PREFIX_SED: GHCJS: /g"
     echo "Building cabal wasm."
-    buildCabal_shell "$1" false shell-wasm.nix wasm32-wasi-cabal wasm32-wasi-ghc wasm32-wasi-ghc-pkg wasm32-wasi-hsc2hs "" 2>&1 | sed "s/^/$PREFIX_SED: WASM: /g"
+    buildCabal_shell "$1" false shell-wasm.nix "wasm32-wasi-cabal new-build -j" 2>&1 | sed "s/^/$PREFIX_SED: WASM: /g"
 }
 
 help() {
@@ -128,7 +141,7 @@ help() {
 }
 
 nix-channel --update
-# these don't seem to really do anything#     [[ -f ~/.local/bin/refactor ]] || cabal install apply-refact cabal-add cabal-fmt doctest ghci-dap ghcid ghcide haskell-debug-adapter haskell-language-server hasktags hlint hoogle hpack implicit-hie stan stylish-haskell weeder --allow-newer
+# these don't seem to really do anything#     [[ -f $HOME/.local/bin/refactor ]] || cabal install apply-refact cabal-add cabal-fmt doctest ghci-dap ghcid ghcide haskell-debug-adapter haskell-language-server hasktags hlint hoogle hpack implicit-hie stan stylish-haskell weeder --allow-newer
 # nix-store -qR --include-outputs $(nix-instantiate -E "with import <nixpkgs> {}; (haskell.compiler.ghc914 cabal-install)" --add-root cabalroot --indirect) | cachix push dandart 2>&1 | sed 's/^/pushing cabal: /'
 # nix-store -qR --include-outputs $(nix-store -qd $(nix-build -E "with import <nixpkgs> {}; (haskell.compiler.ghc914 cabal-install)")) | grep -v '\.drv$' | cachix push dandart 2>&1 | sed 's/^/pushing cabal: /'
 # nix-build -E "with import <nixpkgs> {}; (haskell.compiler.ghc914 cabal-install)" | cachix push dandart 2>&1 | sed 's/^/pushing cabal: /'

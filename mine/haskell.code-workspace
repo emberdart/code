@@ -1,10 +1,6 @@
 {
 	"folders": [
 		{
-			"name": "4letters",
-			"path": "haskell/4letters"
-		},
-		{
 			"name": "archery",
 			"path": "haskell/archery"
 		},
@@ -35,6 +31,10 @@
 		{
 			"name": "family",
 			"path": "haskell/family"
+		},
+		{
+			"name": "fourletters",
+			"path": "haskell/fourletters"
 		},
 		{
 			"name": "funky-birthdays",
@@ -97,8 +97,8 @@
 			"path": "../contrib/humblr"
 		},
 		{
-			"name": "danwdart",
-			"path": "md/danwdart"
+			"name": "emberdart",
+			"path": "md/emberdart"
 		},
 		{
 			"name": "jolharg-github",

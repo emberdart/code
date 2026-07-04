@@ -32,7 +32,7 @@ feed = lib.doJailbreak super.feed;
 # template-haskell >=2.11 && <2.19
 freer-simple = lib.doJailbreak super.freer-simple;
 fsutils = self.callCabal2nix "fsutils" (builtins.fetchGit {
-    url = "https://github.com/danwdart/fsutils.git";
+    url = "https://github.com/emberdart/fsutils.git";
     rev = "e5f97a067955afffc8d120249488f9b59c38a24a";
 }) {};
 # not yet uploaded to hackage
@@ -78,7 +78,7 @@ hslua-aeson = lib.doJailbreak super.hslua-aeson;
 # not in nix yet
 hspec-contrib = self.callHackage "hspec-contrib" "0.5.1.1" {};
 humblr = self.callCabal2nix "humblr" (builtins.fetchGit {
-    url = "https://github.com/danwdart/humblr.git";
+    url = "https://github.com/emberdart/humblr.git";
     rev = "22b065ead87cb1c3c19545c54f8ff90fb1e314e9";
 }) {};
 # Don't know why doJailbreak does nothing here?

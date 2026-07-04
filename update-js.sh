@@ -1,5 +1,5 @@
 #!/usr/bin/env nix-shell
-#! nix-shell -p nodejs nodePackages.npm nodePackages.npm-check-updates python3 -i bash
+#! nix-shell -p nodejs npm npm-check-updates python3 -i bash
 set -euxo pipefail
 
 CODEDIR=$PWD/mine

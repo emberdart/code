@@ -66,7 +66,7 @@ mkBackup7z() {
 mkBackup7zGpg() {
     [[ -f backup.7z ]] || mkBackup7z
     echo Encrypting backup...
-    gpg -eobackup.7z.gpg -rdan@dandart.co.uk backup.7z
+    gpg -eobackup.7z.gpg -rdan@emberdart.co.uk backup.7z
     rm backup.7z
 }
 
