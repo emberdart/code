@@ -19,8 +19,7 @@ digits = (self.callHackage "digits" "0.3.1" {}).overrideDerivation (self: {
     prePatch = ''
         echo -e "> import Distribution.Simple\n> main = defaultMain" > Setup.lhs
     '';
-});,
-discord-haskell = lib.doJailbreak (self.callHackage "discord-haskell" "1.15.3" {});
+});
 # https://github.com/kowainik/extensions/issues/74
 extensions = lib.doJailbreak (self.callCabal2nix "extensions" (builtins.fetchGit {
     url = "https://github.com/tomjaguarpaw/extensions.git";
