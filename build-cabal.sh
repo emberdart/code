@@ -54,11 +54,19 @@ testCabal() {
         || "reflex-stuff" == "$HERE"
         || "tumblr-api" == "$HERE"
     ]] # TODO come back to common
-    then
+        then
         echo Ignoring running cabal-test.
         return 0
     fi
-    nix-shell -I nixpkgs=$NIXPKGS -p haskell.compiler.ghc914 cabal-install --run "cabal test" 2>&1 | sed 's/^/Cabal test: /' 
+
+    if [[ -f shell.nix ]]
+    then
+        echo shell.nix found, testing with it.
+        nix-shell shell.nix --run "cabal test" 2>&1 | sed 's/^/Cabal test: /' 
+    else
+        echo No shell.nix, trying the old way.
+        nix-shell -I nixpkgs=$NIXPKGS -j auto -p haskell.compiler.ghc914 cabal-install --run "cabal test" 2>&1 | sed 's/^/Cabal test: /'
+    fi
 }
 
 buildCabal_shell() {
