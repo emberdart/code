@@ -132,7 +132,7 @@ buildCabal() {
     # echo "Building cabal jsbackend."
     # buildCabal_shell "$1" false shell-jsbackend.nix "cabal new-build --with-compiler=javascript-unknown-ghcjs-ghc --with-ghc-pkg=javascript-unknown-ghcjs-ghc-pkg --with-hsc2hs=javascript-unknown-ghcjs-hsc2hs -j"  2>&1 | sed "s/^/$PREFIX_SED: GHCJS: /g"
     echo "Building cabal wasm."
-    buildCabal_shell "$1" false shell-wasm.nix "wasm32-wasi-cabal new-build -j" 2>&1 | sed "s/^/$PREFIX_SED: WASM: /g"
+    buildCabal_shell "$1" false shell-wasm.nix "wasm32-wasi-cabal new-build -j --no-semaphore" 2>&1 | sed "s/^/$PREFIX_SED: WASM: /g"
 }
 
 help() {
