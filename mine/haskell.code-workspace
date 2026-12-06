@@ -21,6 +21,10 @@
 			"path": "haskell/criminally-undersubbed"
 		},
 		{
+			"name": "datepoly",
+			"path": "haskell/datepoly"
+		},
+		{
 			"name": "discord-webhook",
 			"path": "haskell/discord-webhook"
 		},
@@ -53,10 +57,6 @@
 			"path": "haskell/hs-polynomial"
 		},
 		{
-			"name": "openfaas-examples",
-			"path": "haskell/openfaas-examples"
-		},
-		{
 			"name": "jobfinder",
 			"path": "haskell/jobfinder"
 		},
@@ -65,16 +65,20 @@
 			"path": "haskell/kasmveh"
 		},
 		{
+			"name": "openfaas-examples",
+			"path": "haskell/openfaas-examples"
+		},
+		{
+			"name": "shonk-with-a-gun",
+			"path": "haskell/shonk-with-a-gun"
+		},
+		{
 			"name": "websites",
 			"path": "haskell/websites"
 		},
 		{
 			"name": "haskell",
 			"path": "multi/projects/haskell"
-		},
-		{
-			"name": "haskell-tools",
-			"path": "nix/haskell-tools"
 		},
 		{
 			"name": "system",
