@@ -1,0 +1,712 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "https://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<!--
+theme by altairis @ tumblr
+
+rules:
+1. you will not remove the credits. credits in a secondary page is okay.
+2. you will not use this theme as a base code.
+3. you may edit all you want. however, that does not make this theme yours. i will not be helping with any further customizations.
+4. you may take a part of the code, but you must credit me.
+
+most importantly, do not steal or redistribute this theme!
+
+any questions will be answered in my support blog: https://altairisthemes.tumblr.com/
+-->
+ 
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<title>{Title}</title>
+<link rel="shortcut icon" href="{Favicon}">
+{block:Description}<meta name="description" content="{MetaDescription}" />{/block:Description}
+<link rel="alternate" type="application/rss+xml" href="{RSS}" />
+
+<!--meta tags-->
+<meta name="color:background" content="#f7f9fe">
+<meta name="color:scroll" content="#fcf99e">
+<meta name="color:scroll bg" content="#ffffff">
+<meta name="color:entry" content="#ffffff">
+<meta name="color:text" content="#807a7a">
+<meta name="color:bold" content="#d9fc83">
+<meta name="color:italic" content="#878de6">
+<meta name="color:underline" content="">
+<meta name="color:links" content="#f7cc6c">
+<meta name="color:link hover" content="#7ef5b8">
+<meta name="color:blockquote" content="#8ddeee">
+<meta name="color:strikethrough" content="">
+<meta name="color:entry titles" content="#fdfcfc">
+<meta name="color:entry titles bg" content="#f57c84">
+<meta name="color:selection" content="#fdb3f7">
+<meta name="color:sidebar" content="#f78a92">
+<meta name="color:big sidebarbg" content="#f78a92">
+<meta name="color:title" content="#ffffff">
+<meta name="color:title bg" content="#fd98ab">
+<meta name="color:description" content="#f7f3f4">
+<meta name="color:pagination" content="#ffffff">
+<meta name="color:pagination bg" content="#9af877">
+<meta name="color:question" content="#fcfafa">
+<meta name="color:question bg" content="#929df3">
+<meta name="color:navi links" content="#fdfcfc">
+<meta name="color:navilinks bg" content="#cccccc">
+<meta name="color:audio bg" content="#fa9191">
+<meta name="color:post border" content="#fdaeae">
+<meta name="color:selection" content="#bed2d9">
+<meta name="color:pagination" content="#ffffff">
+<meta name="color:description" content="#658a97">
+<meta name="color:description bg" content="#ffffff">
+<meta name="color:pagination bg" content="#658a97">
+
+<meta name="image:background" content="">
+<meta name="image:sidebar" content="">
+<meta name="image:big sidebar" content="">
+
+<meta name="if:ImageFade" content="1">
+<meta name="if:Captions" content="">
+<meta name="if:Monochrome" content="">
+<meta name="if:Infinite Scrolling" content="">
+
+<meta name="text:Link 1" content="">
+<meta name="text:Link URL 1" content="">
+<meta name="text:Link 2" content="">
+<meta name="text:Link URL 2" content="">
+<meta name="text:Link 3" content="">
+<meta name="text:Link URL 3" content="">
+<meta name="text:Link 4" content="">
+<meta name="text:Link URL 4" content="">
+<meta name="text:Link 5" content="">
+<meta name="text:Link URL 5" content="">
+<meta name="text:Link 6" content="">
+<meta name="text:Link URL 6" content="">
+
+
+<style type="text/css">
+
+/*body*/
+body{
+background-color:{color:background};
+background-image: url('{image:background}');
+background-attachment:fixed;
+background-repeat:repeat;
+margin:0px;
+padding:0px;
+}
+
+/*scroll bars*/
+::-webkit-scrollbar {
+height: 0px;
+width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+background-color:{color:scroll};
+}
+
+::-webkit-scrollbar-track{
+background-color:#ffffff;
+}
+::-webkit-scrollbar-buttom{
+background-color:#fff;
+}
+
+#biggu{
+width:270px;
+height:100%;
+background-color:{color:big sidebarbg};
+background-image:url('{image:big sidebar}');
+background-repeat: no-repeat;
+position:fixed;
+bottom:0px;
+left:0px;
+}
+
+#biggu img{
+width:270px;
+}
+
+#linku {
+position: fixed;
+top: 15px;
+left:290px;
+z-index:9999!important
+}
+ 
+#linku a {
+background-color:{color:navilinks bg};
+display: block;
+width: 120px;
+height: 15px;
+font-family: cambria;
+font-size: 8px;
+color: {color:navi links};
+padding-top:5px;
+padding-bottom:2px;
+text-transform: uppercase;
+text-decoration: none;
+text-align: center;
+margin:5px;
+letter-spacing: 1px;
+}
+ 
+#linku a:hover {
+background-color:{color:navilinks bg};
+}
+
+/*entries*/
+
+.container{
+width:440px;
+height:100%;
+position:relative;
+margin-top:20px;
+bottom:10px;
+margin-left:430px;
+z-index:999
+}
+ 
+.entry {
+background-color:{color:entry};
+width:500px;
+padding:15px 15px 15px 15px;
+margin:10px!important;
+top:160px;
+margin-top:15px;
+margin-bottom:5px;
+display:block;
+border:1px solid {color:post border};
+font-family:cambria;
+font-weight:normal;
+font-size:11px;
+color:{color:text};
+text-align:justify;
+z-index:9999!important;
+float:left;
+}
+ 
+ 
+b,strong {
+color:{color:bold};
+}
+ 
+i,em {
+color:{color:italic};
+}
+ 
+u {
+color:{color:underline};
+}
+ 
+strike {
+color:{color:strikethrough};
+}
+ 
+a {
+color:{color:links};
+font-style:italic;
+padding:0px;
+text-decoration:none;
+transition:0.6s; -o-transition-transition:0.6s; -webkit-transition-duration:0.6s; -moz-transition-duration:0.6s
+}
+ 
+a:hover {
+color:{color:link hover};
+text-decoration:none;
+font-style:none;
+transition:0.6s; -o-transition-transition:0.6s; -webkit-transition-duration:0.6s; -moz-transition-duration:0.6s
+}
+ 
+blockquote {
+border-left:1px dashed {color:blockquote};
+padding-left:5px;
+margin-left:2px;
+width:450px;
+}
+ 
+pre {
+  white-space: pre-wrap;       /* css-3 */
+  white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
+  white-space: -pre-wrap;      /* Opera 4-6 */
+  white-space: -o-pre-wrap;    /* Opera 7 */
+  word-wrap: break-word;       /* Internet Explorer 5.5+ */
+}
+ 
+.entry h1 {
+font-family:cambria;
+text-transform:uppercase;
+font-style:italic;
+letter-spacing:1px;
+font-size:10px;
+text-align:center;
+font-weight:normal;
+padding:20px;
+background-color:{color:entry titles bg};
+line-height:70%;
+color:{color:entry titles};
+margin-top:0px;
+}
+ 
+.entry img{
+max-width:500px;
+-webkit-transition: all 0.7s ease-in-out;
+-moz-transition: all 0.7s ease-in-out;
+-o-transition: all 0.7s ease-in-out;
+-ms-transition: all 0.7s ease-in-out;
+transition: all 0.7s ease-in-out;
+background-color:transparent!important;
+{block:IfImageFade}
+opacity:.7;{/block:IfImageFade}
+{block:IfMonochrome}
+filter: url("data:image/svg+xml;utf8,<svg xmlns=’https://www.w3.org/2000/svg’><filter id=’grayscale’><feColorMatrix type=’matrix’ values=’0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0 0 0 1 0’/></filter></svg>#grayscale"); /* Firefox 3.5+ */
+filter: gray; /* IE6-9 */
+-webkit-filter: grayscale(1);opacity:1;
+{/block:IfMonochrome}
+}
+ 
+.entry img:hover{
+-webkit-transition: all 0.7s ease-in-out;
+-moz-transition: all 0.7s ease-in-out;
+-o-transition: all 0.7s ease-in-out;
+-ms-transition: all 0.7s ease-in-out;
+transition: all 0.7s ease-in-out;
+background-color:transparent!important;
+{block:IfImageFade}opacity:1{/block:IfImageFade}
+{block:IfMonochrome}filter: none;
+-webkit-filter: grayscale(0);
+-webkit-transition: all 0.7s ease-in-out;
+-moz-transition: all 0.7s ease-in-out;
+-o-transition: all 0.7s ease-in-out;opacity:1;{/block:IfMonochrome}
+}
+ 
+/*photo & photosets*/
+.photo{
+max-width:500px;
+display:block;
+background-color:transparent!important;
+padding:0px 0px 5px 0px;
+{block:IfNotImageFade}
+opacity:1;{/block:IfNotImageFade}
+{block:IfImageFade}
+opacity:.7;{/block:IfImageFade}
+{block:IfMonochrome}
+filter: url("data:image/svg+xml;utf8,<svg xmlns=’https://www.w3.org/2000/svg’><filter id=’grayscale’><feColorMatrix type=’matrix’ values=’0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0 0 0 1 0’/></filter></svg>#grayscale"); /* Firefox 3.5+ */
+filter: gray; /* IE6-9 */
+-webkit-filter: grayscale(1);opacity:1;
+{/block:IfMonochrome}
+-webkit-transition: all 0.7s ease-in-out;
+-moz-transition: all 0.7s ease-in-out;
+-o-transition: all 0.7s ease-in-out;}
+ 
+.photo:hover{
+-webkit-transition: all 0.7s ease-in-out;
+-moz-transition: all 0.7s ease-in-out;
+-o-transition: all 0.7s ease-in-out;
+-ms-transition: all 0.7s ease-in-out;
+transition: all 0.7s ease-in-out;
+background-color:transparent!important;
+{block:IfImageFade}
+opacity:1;{/block:IfImageFade}
+{block:IfMonochrome}filter: none;
+-webkit-filter: grayscale(0);
+-webkit-transition: all 0.7s ease-in-out;
+-moz-transition: all 0.7s ease-in-out;
+-o-transition: all 0.7s ease-in-out;opacity:1;{/block:IfMonochrome}}
+ 
+/*quote posts*/
+.entry h2{
+font-family:cambria;
+text-transform:uppercase;
+font-style:italic;
+letter-spacing:1px;
+font-size:10px;
+text-align:center;
+font-weight:normal;
+padding:20px;
+background-color:{color:entry titles bg};
+line-height:70%;
+color:{color:entry titles};
+margin-top:0px;
+}
+ 
+#source {
+font-family:cambria;
+font-size:9px;
+text-align:right;
+border-top:1px solid {color:text};
+padding:5px;
+}
+ 
+/*link posts*/
+ 
+.entry h1 a{
+font-family:cambria;
+text-transform:uppercase;
+font-style:italic;
+letter-spacing:1px;
+font-size:10px;
+text-align:center;
+font-weight:normal;
+padding:20px;
+background-color:{color:entry titles bg};
+line-height:70%;
+color:{color:entry titles};
+}
+ 
+.entry h1 a:hover{
+font-family:calibri;
+text-transform:uppercase;
+font-style:italic;
+letter-spacing:1px;
+font-size:10px;
+text-align:center;
+font-weight:normal;
+padding:20px;
+background-color:{color:link hover};
+line-height:70%;
+color:#ffffff;
+}
+ 
+/*ask posts*/
+#quest{
+height:100%;
+width:92%;
+font-family:cambria;
+text-transform:uppercase;
+font-style:italic;
+letter-spacing:1px;
+font-size:10px;
+text-align:center;
+font-weight:normal;
+padding:20px;
+background-color:{color:question bg};
+line-height:70%;
+color:{color:question};
+}
+ 
+/*selection*/
+::selection {
+background: {color:selection};
+color: #ffffff;
+}
+ 
+::-moz-selection {
+background: {color:selection};
+color: #ffffff;
+}
+ 
+::-webkit-selection {
+background: {color:selection};
+color: #ffffff;
+}
+ 
+#permanote {
+width:400px;
+margin-top:10px;
+margin-bottom:15px;
+margin-left:auto;
+margin-right:auto;
+position:relative;
+color:{color:text};
+font-size:10px;
+}
+   
+#permanote a{
+color:{color:links};
+padding:2px;
+text-decoration:none;
+transition:0.6s; -o-transition-transition:0.6s; -webkit-transition-duration:0.6s; -moz-transition-duration:0.6s
+}
+ 
+#permanote a:hover{
+color:#ffffff;
+background-color:{color:link hover};
+padding:2px;
+text-decoration:none;
+transition:0.6s; -o-transition-transition:0.6s; -webkit-transition-duration:0.6s; -moz-transition-duration:0.6s
+}
+ 
+ 
+ol.notes li {
+list-style:none;
+margin-left:-26px;
+padding:4px;
+}
+ 
+ 
+.perma{
+position:absolute!important;
+{block:IndexPage}width:330px;{/block:IndexPage}
+margin-top:30px;
+margin-left:-44px;
+text-align:center;
+padding:5px;
+z-index:99
+}
+ 
+.perma a{
+display:inline-block;
+font-family:cambria;
+font-size:9px;
+color:#ffffff;
+background-color:transparent;
+text-transform:uppercase;
+text-decoration:none;
+transition:0.6s; -o-transition-transition:0.6s; -webkit-transition-duration:0.6s; -moz-transition-duration:0.6s
+}
+ 
+.perma a:hover{
+color:{color:links hover};
+text-decoration:none;
+transition:0.6s; -o-transition-transition:0.6s; -webkit-transition-duration:0.6s; -moz-transition-duration:0.6s
+}
+ 
+#date{
+width:500px;
+text-align:left;
+color:{color:info};
+text-transform:uppercase;
+font-family:calibri;
+font-size:9px;
+margin-top:5px;
+z-index:99999
+}
+ 
+.date a{
+text-decoration:none;opacity:1;
+transition:0.6s; -o-transition-transition:0.6s; -webkit-transition-duration:0.6s; -moz-transition-duration:0.6s
+}
+ 
+.date a:hover{
+color:{color:info hover};
+text-decoration:none;
+opacity:1
+transition:0.6s; -o-transition-transition:0.6s; -webkit-transition-duration:0.6s; -moz-transition-duration:0.6s
+}
+ 
+#borderinfo{
+border-bottom:1px dotted {color:post dots};
+width:500px;
+margin-top:10px
+}
+
+
+#kudos {
+font-family:cambria;
+text-align:left;
+font-size:10px;
+color:{color:text}; 
+padding:3px;
+text-decoration:none}
+
+#kudos a {
+color:{color:links}!important;
+text-decoration:none
+}
+
+#kudos a:hover{
+color:{color:links}!important;
+text-decoration:none
+}
+
+#pagination {
+font-family: cambria;
+font-size: 10px;
+text-align: center;
+letter-spacing:1px;
+position:fixed;
+bottom:30px;
+width:112px;
+left:995px;
+z-index:99;
+color:{color:pagination};
+background-color:{color:pagination bg};
+padding:4px
+}
+
+#pagination a{
+color:{color:pagination};
+text-decoration:none;
+}
+
+#pagination a:hover{
+color:{color:pagination};
+text-decoration:none;
+}
+
+#sidebar{
+left:295px;
+width:120px;
+height:120px;
+position:fixed;
+background-color:{color:sidebar};
+margin-top:243px;
+}
+ 
+#sidebar img{
+width:120px;
+height:120px;
+}
+ 
+#desc{
+width:100px;
+background-color:{color:description bg};
+color:{color:description};
+padding:10px;
+margin-top:0px;
+font-family:cambria;
+font-size:10px;
+}
+
+{CustomCSS}
+</style>
+
+{block:IfInfiniteScrolling}
+<script type="text/javascript" src="https://codysherman.com/tools/infinite-scrolling/code"></script>
+{/block:IfInfiniteScrolling}
+
+</head><body><img src="https://64.media.tumblr.com/872870e9ee017490b089fe4abb7ecd6f/539c8a33047ef250-c3/s500x750/cfd57591ca50fb042be1bfec8cde0d836a0aab48.png" style="position:fixed;bottom:0px;right:-70px;z-index:-999"/>
+
+<div id="biggu"></div>
+
+<div id="sidebar"><img src="{image:sidebar}"><div id="desc">{Description}</div></div>
+
+<div id="linku">
+<a href="/">index</a>
+<a href="/ask">message</a>
+<a href="/archive">archive</a>
+{block:IfLink1}<a href="{text:Link URL 1}">{text:Link 1}</a>{/block:IfLink1}
+{block:IfLink2}<a href="{text:Link URL 2}">{text:Link 2}</a>{/block:IfLink2}
+{block:IfLink3}<a href="{text:Link URL 3}">{text:Link 3}</a>{/block:IfLink3}
+{block:IfLink4}<a href="{text:Link URL 4}">{text:Link 4}</a>{/block:IfLink4}
+{block:IfLink5}<a href="{text:Link URL 5}">{text:Link 5}</a>{/block:IfLink5}
+{block:IfLink6}<a href="{text:Link URL 6}">{text:Link 6}</a>{/block:IfLink6}
+</div>
+
+{block:IfNotInfiniteScrolling}
+{block:Pagination}<div id="pagination">
+{block:PreviousPage}<a href="{PreviousPage}">←</a>&nbsp;&nbsp;{/block:PreviousPage}
+{block:JumpPagination length="5"}
+{block:CurrentPage}<span class="current_page">✖</span>&nbsp;&nbsp;{/block:CurrentPage}
+{block:JumpPage}<a class="jump_page" href="{URL}">{PageNumber}</a>&nbsp;&nbsp;{/block:JumpPage}
+{/block:JumpPagination}
+{block:NextPage}<a href="{NextPage}">→</a>{/block:NextPage}
+</div>{/block:Pagination}{/block:IfNotInfiniteScrolling}
+
+<div class = "autopagerize_page_element" >
+
+<div class="container">
+{block:Posts}
+<div class="entry">
+ 
+{block:Text}
+{block:Title}<h1>{Title}</h1>{/block:Title}
+{Body}
+{/block:Text}
+ 
+{block:Photo}
+<center><div class="photo">
+{LinkOpenTag}<img src="{PhotoURL-500}">{LinkCloseTag}</div></center>
+{block:IfCaptions}{block:Caption}
+{Caption}
+{/block:Caption}{/block:IfCaptions}
+{block:IfNotCaptions}{block:PermalinkPage}{block:Caption}
+{Caption}
+{/block:Caption}{/block:PermalinkPage}{block:IfNotCaptions}
+{/block:Photo}
+ 
+{block:Photoset}
+<div class="photo">
+{Photoset-500}
+</div>
+{block:IfCaptions}{block:Caption}
+{Caption}
+{/block:Caption}{/block:IfCaptions}
+{block:IfNotCaptions}{block:PermalinkPage}{block:Caption}
+{Caption}
+{/block:Caption}{/block:PermalinkPage}{block:IfNotCaptions}
+{/block:Photoset}
+ 
+{block:Quote}
+<h2>❝{Quote}❞</h2>
+{block:Source}<div id="source">—{Source}</div>{/block:Source}
+{/block:Quote}
+ 
+{block:Link}
+<h1><a href="{URL}" target="{Target}">{Name}</a></h1>
+{block:Description}{Description}{/block:Description}
+{/block:Link}
+ 
+{block:Chat}
+{block:Title}<h1>{Title}</h1>{/block:Title}
+{block:Lines}
+{block:Label}
+<b>{Label}</b>
+{/block:Label}
+{Line}<br />
+{/block:Lines}
+{/block:Chat}
+ 
+{block:Audio}
+<div style="height:40px;padding:20px 20px 10px 20px;background-color:{color:Audio bg};margin:auto">{AudioPlayerWhite}</div>
+ 
+{block:TrackName}<b>Song:</b> {TrackName}{/block:TrackName}<br />{block:Artist}<b>Artist:</b> {Artist}{/block:Artist}<br />{block:Album}<b>Album:</b> {Album}{/block:Album}<br /><b>Plays:</b> {FormattedPlayCount}<br/>{block:Caption}{Caption}{/block:Caption}
+ {/block:Audio}
+ 
+ 
+{block:Video}
+{Video-500}
+{block:IfCaptions}{block:Caption}
+{Caption}
+{/block:Caption}{/block:IfCaptions}
+{block:IfNotCaptions}{block:PermalinkPage}{block:Caption}
+{Caption}
+{/block:Caption}{/block:PermalinkPage}{block:IfNotCaptions}
+{/block:Video}
+ 
+{block:Answer}
+<div id="quest">{Asker}: {Question}</div>
+{Answer}
+{/block:Answer}
+ 
+ 
+<div id="borderinfo"></div>
+ 
+<div id="date" style="position: relative">
+Posted: <a href="{Permalink}">{block:Date} {TimeAgo} {/block:Date}</a> {block:NoteCount} with <a href="{Permalink}">{NoteCountWithLabel} {/block:NoteCount}</a>-
+ 
+{block:RebloggedFrom} VIA: <a href="{ReblogParentURL}">{ReblogParentName}</a> - {/block:RebloggedFrom}
+ 
+{block:ContentSource} SOURCE: <a href="{SourceURL}">{SourceTitle}</a> -{/block:ContentSource}
+
+<a href="{ReblogURL}" target="_blank">Reblog?</a>
+
+{block:NotReblog}
+<br/>(original)
+{/block:NotReblog}
+<br/>
+ 
+{block:Tags}{block:HasTags}  <a href="{TagURL}">#{Tag}</a>{/block:HasTags}{/block:Tags}
+
+<!--
+<div style="position:absolute; bottom: -8px; right: 20px;">{ReblogButton}</div>-->
+<div style="position:absolute; bottom: -10px; right: -5px;">{LikeButton}</div>
+</div>
+</div>
+ 
+{/block:Posts}
+ 
+</div></div>
+ 
+{block:PermalinkPage}
+ 
+{block:PostNotes}<div id="permanote">{PostNotes-16}</div>{/block:PostNotes}
+ 
+{/block:PermalinkPage}
+
+</div>
+
+<div style="text-transform:uppercase;text-align:right; position:fixed; bottom:0px; right:0px;background-color:#ffffff;padding:5px;"><div id="kudos"><a href="https://altairis.tumblr.com/">theme</a></div></div>
+
+
+</body>
+
+</html>
