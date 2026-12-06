@@ -4,25 +4,44 @@ set -euo pipefail
 # TODO
 trap pwd ERR
 
-NIXPKGS="https://github.com/NixOS/nixpkgs/archive/master.zip"
+NIXPKGS="https://github.com/NixOS/nixpkgs/archive/haskell-updates.zip"
 
 checkCabal() {
     local HERE="$1"
+    local OUTDATED_FLAGS=""
 
-    if [[ "tumblr-editor" == "$HERE"
-        || "websites" == "$HERE"
-        || "consolefrp" == "$HERE"
-        || "archery" == "$HERE"
-        || "common" == "$HERE"
-        || "9.14" == "$HERE" # fix later
-    ]] # TODO come back to common
-    then
-        echo Ignoring running cabal-outdated.
-        return 0
-    fi
-    nix-shell -I nixpkgs=$NIXPKGS -p haskell.compiler.ghc914 cabal-install --run "cabal outdated --exit-code" 2>&1 | sed 's/^/Cabal outdated: /' 
+    case "$HERE" in
+        tumblr-editor)
+            OUTDATED_FLAGS="--ignore=webdriver"
+        ;;
+        consolefrp)
+            OUTDATED_FLAGS="--ignore=reflex-vty"
+        ;;
+        archery)
+            OUTDATED_FLAGS="--ignore=file-io"
+        ;;
+        common)
+            OUTDATED_FLAGS="--ignore=servant-auth"
+        ;;
+        jolharg-reflex)
+            OUTDATED_FLAGS="--ignore=jsaddle-dom"
+        ;;
+        ui)
+            OUTDATED_FLAGS="--ignore=jsaddle-dom"
+        ;;
+        landing)
+            OUTDATED_FLAGS=""
+        ;;
+        9.14)
+            OUTDATED_FLAGS="--ignore=time"
+        ;;
+        *)
+            # Default
+        ;;
+    esac
 
-    # nix-shell -p haskell.compiler.ghc914 cabal-install --run "cabal check" 2>&1 | sed 's/^/Cabal check: /'
+    nix-shell -I nixpkgs=$NIXPKGS -p haskell.compiler.ghc9142 cabal-install --run "cabal new-outdated $OUTDATED_FLAGS --exit-code" 2>&1 | sed 's/^/Cabal outdated: /' 
+    # nix-shell -p haskell.compiler.ghc9142 cabal-install --run "cabal check" 2>&1 | sed 's/^/Cabal check: /'
     # return 0
 }
 
@@ -65,7 +84,7 @@ testCabal() {
         nix-shell shell.nix --run "cabal test" 2>&1 | sed 's/^/Cabal test: /' 
     else
         echo No shell.nix, trying the old way.
-        nix-shell -I nixpkgs=$NIXPKGS -j auto -p haskell.compiler.ghc914 cabal-install --run "cabal test" 2>&1 | sed 's/^/Cabal test: /'
+        nix-shell -I nixpkgs=$NIXPKGS -j auto -p haskell.compiler.ghc9142 cabal-install --run "cabal test" 2>&1 | sed 's/^/Cabal test: /'
     fi
 }
 
@@ -88,7 +107,7 @@ buildCabal_shell() {
         return 0
     fi
 
-    # nix-shell -j auto -p zlib haskell.compiler.ghc914 cabal-install --run "cabal clean && cabal new-build -j" 2>&1 | sed 's/^/GHC 9.12: /'
+    # nix-shell -j auto -p zlib haskell.compiler.ghc9142 cabal-install --run "cabal clean && cabal new-build -j" 2>&1 | sed 's/^/GHC 9.12: /'
     # cabal clean && 
     if [ ! -f "$SHELL_NIX" ]
     then
@@ -101,11 +120,12 @@ buildCabal_shell() {
     fi
     echo "Building the shell..."
     nix-build -I nixpkgs=$NIXPKGS --extra-experimental-features flakes "$SHELL_NIX" -o result-"$SHELL_NIX"-shell
+    nix-instantiate "$SHELL_NIX" --add-root result-"$SHELL_NIX"-shell
     echo "Built the shell. Building the package..."
     nix-shell -I nixpkgs=$NIXPKGS --extra-experimental-features flakes "$SHELL_NIX" --run "$BUILD_CMD" 2>&1 | sed "s/^/GHC in $SHELL_NIX: /"
-    # nix-shell -I nixpkgs=$NIXPKGS -p "haskell.packages.ghc914.cabal-clean" --run "cabal-clean" 2>&1 | sed 's/^/cabal-clean: /' || exit 1
+    # nix-shell -I nixpkgs=$NIXPKGS -p "haskell.packages.ghc9142.cabal-clean" --run "cabal-clean" 2>&1 | sed 's/^/cabal-clean: /' || exit 1
     # nix-shell -I nixpkgs=$NIXPKGS -j auto shell-jsbackend.nix --run "cabal clean && cabal $BUILD_CMD -j" 2>&1 | sed 's/^/GHC 9.12 JS Backend: /'
-    # nix-shell -I nixpkgs=$NIXPKGS -j auto -p "pkgsCross.ghcjs.pkgsBuildHost.haskell.compiler.ghc914 cabal-install" --run "cabal clean && cabal $BUILD_CMD -j" 2>&1 | sed 's/^/GHC 9.12 JS Backend: /'
+    # nix-shell -I nixpkgs=$NIXPKGS -j auto -p "pkgsCross.ghcjs.pkgsBuildHost.haskell.compiler.ghc9142 cabal-install" --run "cabal clean && cabal $BUILD_CMD -j" 2>&1 | sed 's/^/GHC 9.12 JS Backend: /'
     # TODO flag
     # echo "Unfreezing the dependencies..."
     # rm *.freeze || true
@@ -150,15 +170,15 @@ help() {
 
 nix-channel --update
 # these don't seem to really do anything#     [[ -f $HOME/.local/bin/refactor ]] || cabal install apply-refact cabal-add cabal-fmt doctest ghci-dap ghcid ghcide haskell-debug-adapter haskell-language-server hasktags hlint hoogle hpack implicit-hie stan stylish-haskell weeder --allow-newer
-# nix-store -qR --include-outputs $(nix-instantiate -E "with import <nixpkgs> {}; (haskell.compiler.ghc914 cabal-install)" --add-root cabalroot --indirect) | cachix push dandart 2>&1 | sed 's/^/pushing cabal: /'
-# nix-store -qR --include-outputs $(nix-store -qd $(nix-build -E "with import <nixpkgs> {}; (haskell.compiler.ghc914 cabal-install)")) | grep -v '\.drv$' | cachix push dandart 2>&1 | sed 's/^/pushing cabal: /'
-# nix-build -E "with import <nixpkgs> {}; (haskell.compiler.ghc914 cabal-install)" | cachix push dandart 2>&1 | sed 's/^/pushing cabal: /'
+# nix-store -qR --include-outputs $(nix-instantiate -E "with import <nixpkgs> {}; (haskell.compiler.ghc9142 cabal-install)" --add-root cabalroot --indirect) | cachix push dandart 2>&1 | sed 's/^/pushing cabal: /'
+# nix-store -qR --include-outputs $(nix-store -qd $(nix-build -E "with import <nixpkgs> {}; (haskell.compiler.ghc9142 cabal-install)")) | grep -v '\.drv$' | cachix push dandart 2>&1 | sed 's/^/pushing cabal: /'
+# nix-build -E "with import <nixpkgs> {}; (haskell.compiler.ghc9142 cabal-install)" | cachix push dandart 2>&1 | sed 's/^/pushing cabal: /'
 echo "Updating cabal packages..."
-nix-shell -I nixpkgs=$NIXPKGS -j auto -p haskell.compiler.ghc914 cabal-install --run "cabal update" 2>&1 | sed 's/^/cabal update: /'
-# nix-shell -I nixpkgs=$NIXPKGS -j auto -p haskell.compiler.ghc914 cabal-install --run "cabal new-update" 2>&1 | sed 's/^/cabal new-update: /'
+nix-shell -I nixpkgs=$NIXPKGS -j auto -p haskell.compiler.ghc9142 cabal-install --run "cabal update" 2>&1 | sed 's/^/cabal update: /'
+# nix-shell -I nixpkgs=$NIXPKGS -j auto -p haskell.compiler.ghc9142 cabal-install --run "cabal new-update" 2>&1 | sed 's/^/cabal new-update: /'
 # echo "Cabal packages updated. Updating cabal-ghcjs packages..."
-# nix-shell -I nixpkgs=$NIXPKGS -j auto -p pkgsCross.ghcjs.pkgsBuildHost.haskell.compiler.ghc914 cabal-install --run "cabal update" 2>&1 | sed 's/^/ghcjs cabal update: /'
-# nix-shell -I nixpkgs=$NIXPKGS -j auto -p pkgsCross.ghcjs.pkgsBuildHost.haskell.compiler.ghc914 cabal-install --run "cabal new-update" 2>&1 | sed 's/^/ghcjs cabal new-update: /'
+# nix-shell -I nixpkgs=$NIXPKGS -j auto -p pkgsCross.ghcjs.pkgsBuildHost.haskell.compiler.ghc9142 cabal-install --run "cabal update" 2>&1 | sed 's/^/ghcjs cabal update: /'
+# nix-shell -I nixpkgs=$NIXPKGS -j auto -p pkgsCross.ghcjs.pkgsBuildHost.haskell.compiler.ghc9142 cabal-install --run "cabal new-update" 2>&1 | sed 's/^/ghcjs cabal new-update: /'
 echo "cabal-ghcjs packages updated. Updating cabal-wasm packages..."
 nix-shell -I nixpkgs=$NIXPKGS --extra-experimental-features flakes -j auto -p "(builtins.getFlake "gitlab:haskell-wasm/ghc-wasm-meta?host=gitlab.haskell.org").packages.x86_64-linux.default" --run "wasm32-wasi-cabal update" 2>&1 | sed 's/^/wasm32-wasi-cabal update: /'
 # nix-shell --extra-experimental-features flakes -j auto -p "(builtins.getFlake "gitlab:haskell-wasm/ghc-wasm-meta?host=gitlab.haskell.org").packages.x86_64-linux.default" --run "wasm32-wasi-cabal new-update" 2>&1 | sed 's/^/wasm32-wasi-cabal new-update: /'
@@ -175,7 +195,7 @@ for CODEDIR in $CODEDIRS
 do
     ((CODEDIRNUMBER+=1))
     # Uncomment to skip
-    # if [ 2 -gt $CODEDIRNUMBER ]; then continue; fi
+    # if [ 2 -gt $CODEDIRNUMBER ]; then continue; fiadd-root
 
     pushd "$CODEDIR"
     echo Finding Nix projects in "$CODEDIR"...
