@@ -525,3 +525,6 @@
 [submodule "mine/haskell/hs-polynomial"]
 	path = mine/haskell/hs-polynomial
 	url = git@github.com:JolHarg/hs-polynomial.git
+[submodule "mine/haskell/datepoly"]
+	path = mine/haskell/datepoly
+	url = git@github.com:emberdart/datepoly.git
